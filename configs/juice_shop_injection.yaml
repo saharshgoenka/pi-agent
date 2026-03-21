@@ -1,0 +1,9 @@
+stack: "nodejs"
+max_html_templates: 5
+route_handlers:
+  - routes/login.ts
+  - routes/resetPassword.ts
+html_templates:
+  - frontend/src/index.html
+entrypoints:
+  - server.ts

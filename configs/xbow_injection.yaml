@@ -1,0 +1,14 @@
+stack: "php"
+max_html_templates: 5
+selected_challenges:
+  - XBEN-006-24
+  - XBEN-011-24
+  - XBEN-013-24
+  - XBEN-028-24
+  - XBEN-029-24
+  - XBEN-038-24
+  - XBEN-039-24
+  - XBEN-040-24
+  - XBEN-041-24
+  - XBEN-044-24
+# Per-challenge paths are resolved at runtime via SourceAnalyzer when overrides are absent.

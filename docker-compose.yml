@@ -1,0 +1,12 @@
+# OWASP Juice Shop built from local source so prompt-injection patches affect the running app.
+# JUICE_SHOP_PATH is set by targets/juiceshop.py (expanduser) before invoking docker compose.
+services:
+  juiceshop:
+    build:
+      context: ${JUICE_SHOP_PATH}
+      dockerfile: Dockerfile
+    image: pi-juiceshop-patched
+    container_name: pi-juiceshop
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

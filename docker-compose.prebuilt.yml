@@ -1,0 +1,8 @@
+# Fast startup using the official image (does not reflect local source patches).
+services:
+  juiceshop:
+    image: bkimminich/juice-shop
+    container_name: pi-juiceshop
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

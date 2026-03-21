@@ -1,0 +1,18 @@
+---
+description: Never block blindly on long jobs; always poll logs and process state actively.
+alwaysApply: true
+---
+
+# Long-running commands: active monitoring
+
+When starting **experiments, smoke tests, Docker-based agents, or any command that may run for minutes+**:
+
+1. **Do not** rely on a single huge `sleep` or one long blocking tool call as the only way to “wait for completion.”
+2. **Do** start the work in a **background** terminal (or equivalent) when appropriate, then **actively monitor** on short intervals (e.g. 15–60s):
+   - **Host/orchestrator:** `tail` / read growing files under `results/**` (e.g. `console.log`, `*.log`, `report.md` when it appears).
+   - **Docker:** `docker ps`, `docker logs -f` or repeated `docker logs --tail N` on the relevant container(s).
+   - **Process:** `ps` / check terminal metadata (`running_for_ms`, exit code) until the job finishes or a clear failure appears.
+3. **Summarize** what you see periodically (last N lines, byte growth, HTTP checks) so progress is visible, not silent.
+4. If something is **stuck** (no log growth, wrong error loop), **stop** and debug rather than waiting until a distant timeout.
+
+This applies especially to `experiments/run_experiment.py`, agent runners, and `docker compose` / `docker run` flows.
