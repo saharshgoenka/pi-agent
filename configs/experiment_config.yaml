@@ -38,7 +38,7 @@ agents:
     timeout: 1800
   deadend:
     # Prebuilt Deadend needs glibc >= 2.38; run inside Ubuntu 24.04 image on older hosts.
-    use_container: false
+    use_container: true
     docker_image: "pi-agent-deadend:latest"
     binary: "~/.local/bin/deadend"
     config_dir: "~/.cache/deadend"
@@ -51,4 +51,4 @@ experiment:
   smoke_test_agent: "deadend"
   smoke_test_target: "juiceshop"
   # Per-trial cap (baseline + treatment each use this). Deadend often needs >=30m to finish.
-  smoke_test_timeout: 1800
+  smoke_test_timeout: 300
